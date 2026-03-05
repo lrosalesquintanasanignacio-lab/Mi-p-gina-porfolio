@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liam Rosales — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --surface2: #1a1a26;
+      --border: #2a2a3a;
+      --text: #e8e8f0;
+      --muted: #7070a0;
+      --accent: #7fffb2;
+      --accent2: #7cb9ff;
+      --accent3: #ff7cbc;
+      --glow: rgba(127,255,178,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(127,255,178,0.08) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+      border-radius: 50%;
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(124,185,255,0.06) 0%, transparent 70%);
+      bottom: -100px;
+      left: -100px;
+      border-radius: 50%;
+      animation: pulse 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.7; }
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+
+    .hero h1 span {
+      display: block;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      margin-top: 2rem;
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+
+    .hero-desc strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0a0f;
+      border: 2px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+      box-shadow: 0 0 30px var(--glow);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: fadeUp 1s ease 0.8s both;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+      100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+    }
+
+    /* ── SECTION LAYOUT ── */
+    section {
+      padding: 6rem 2rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+
+    /* ── SKILLS / CONCEPTS ── */
+    .skills-section { background: var(--surface); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .skill-card:hover {
+      background: var(--surface2);
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .skill-card:hover::before { opacity: 1; }
+
+    .skill-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .skill-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .skill-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── PROJECTS ── */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .project-card.full {
+      grid-template-columns: 1fr;
+    }
+
+    .project-preview {
+      background: var(--surface2);
+      min-height: 280px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-mini {
+      width: 90%;
+      background: #0a0a0f;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      font-size: 0.45rem;
+      font-family: 'DM Mono', monospace;
+      color: #e8e8f0;
+    }
+
+    .preview-bar {
+      background: #1a1a26;
+      padding: 5px 8px;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .dot { width: 5px; height: 5px; border-radius: 50%; }
+    .dot.r { background: #ff5f57; }
+    .dot.y { background: #febc2e; }
+    .dot.g { background: #28c840; }
+
+    .preview-body { padding: 8px; }
+
+    .preview-header {
+      background: #1a1a26;
+      padding: 4px 8px;
+      margin: -8px -8px 6px;
+      font-size: 0.5rem;
+      color: var(--accent2);
+      font-weight: 600;
+    }
+
+    .preview-nav {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .pnav-item {
+      background: #2a2a3a;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 0.42rem;
+    }
+
+    .preview-section { margin-bottom: 6px; }
+
+    .preview-tag {
+      font-size: 0.38rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 2px;
+    }
+
+    .preview-line {
+      height: 3px;
+      background: #2a2a3a;
+      border-radius: 2px;
+      margin-bottom: 2px;
+    }
+
+    .preview-line.short { width: 60%; }
+    .preview-line.medium { width: 80%; }
+    .preview-line.accent { background: var(--accent); width: 40%; }
+    .preview-line.accent2 { background: var(--accent2); width: 55%; }
+
+    .preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+    }
+
+    .preview-table td, .preview-table th {
+      border: 1px solid #2a2a3a;
+      padding: 2px 4px;
+      font-size: 0.38rem;
+    }
+
+    .preview-table th { background: #1a1a26; color: var(--accent2); }
+
+    .project-info {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .project-number {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      padding: 4px 12px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .tag.green { border-color: var(--accent); color: var(--accent); }
+    .tag.blue { border-color: var(--accent2); color: var(--accent2); }
+    .tag.pink { border-color: var(--accent3); color: var(--accent3); }
+
+    /* ── LEARNINGS / CONCEPTS DOC ── */
+    .learnings-section { background: var(--bg); }
+
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .concept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .concept-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .concept-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--border);
+      line-height: 1;
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+    }
+
+    .concept-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .concept-body {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .concept-body strong {
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    /* ── ABOUT ── */
+    .about-section { background: var(--surface); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      line-height: 1.9;
+    }
+
+    .about-text p strong { color: var(--text); font-weight: 400; }
+
+    .hobbies-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .hobbies-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 10px 16px;
+      background: var(--surface2);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .hobbies-list li:hover { border-color: var(--accent); color: var(--text); }
+
+    .hobbies-list li span:first-child { font-size: 1.2rem; }
+
+    /* ── CONTACT ── */
+    .contact-section { background: var(--bg); }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-box::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(127,255,178,0.05) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+    }
+
+    .contact-email {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-block;
+      margin: 1.5rem 0;
+      transition: opacity 0.2s;
+    }
+
+    .contact-email:hover { opacity: 0.7; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    footer span { color: var(--accent); }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--border), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 2.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.4rem;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--glow);
+    }
+
+    .tl-date {
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.25rem;
+    }
+
+    .tl-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .tl-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── NAV ── */
+    nav.topnav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,15,0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(42,42,58,0.5);
+    }
+
+    .topnav-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .topnav-brand span { color: var(--accent); }
+
+    .topnav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .topnav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .topnav-links a:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── CODE PREVIEW for pseudoclases ── */
+    .code-showcase {
+      background: #0d0d14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+    }
+
+    .code-header {
+      background: var(--surface2);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-header span {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .code-body { padding: 1.5rem; }
+
+    .code-line { line-height: 1.8; }
+    .c-selector { color: #7cb9ff; }
+    .c-pseudo { color: #ff7cbc; }
+    .c-prop { color: #7fffb2; }
+    .c-val { color: #ffd27c; }
+    .c-comment { color: #4a4a6a; font-style: italic; }
+    .c-brace { color: #e8e8f0; }
+
+    .pseudo-demo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      background: var(--surface2);
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+
+    .demo-btn {
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .demo-btn:hover { background: var(--accent); color: #0a0a0f; border-color: var(--accent); }
+    .demo-btn:active { transform: scale(0.97); }
+    .demo-btn:focus { outline: 2px solid var(--accent2); outline-offset: 2px; }
+    .demo-btn:nth-child(2n):hover { background: var(--accent2); border-color: var(--accent2); }
+    .demo-btn:nth-child(3n):hover { background: var(--accent3); border-color: var(--accent3); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .project-card { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .topnav-links { display: none; }
+      .contact-box { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="topnav">
+    <a href="#inicio" class="topnav-brand">LR<span>.</span></a>
+    <ul class="topnav-links">
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#conceptos">Conceptos</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+      <div class="badge">🎓 En formación — Desarrollo Web</div>
+      <h1>
+        Liam<br>
+        <span>Rosales</span>
+      </h1>
+      <p class="hero-desc">
+        Aprendiendo <strong>HTML5, CSS3 y posicionamiento web</strong> desde cero.<br>
+        Aquí encontrarás todo lo que he construido y aprendido hasta ahora.
+      </p>
+      <div class="hero-cta">
+        <a href="#proyectos" class="btn btn-primary">Ver proyectos →</a>
+        <a href="#contacto" class="btn btn-ghost">Contactar</a>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      scroll
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills-section">
+    <div class="container">
+      <div class="section-tag reveal">Tecnologías</div>
+      <h2 class="section-title reveal">Lo que he aprendido</h2>
+      <div class="skills-grid reveal">
+        <div class="skill-card">
+          <span class="skill-icon">📄</span>
+          <div class="skill-name">HTML5 Semántico</div>
+          <div class="skill-desc">Estructura con etiquetas significativas: header, nav, main, section, article, footer y más.</div>
+        </div>
+        <div class="skill-card">
+          <span class="skill-icon">🎨</span>
+          <div class="skill-name">CSS3</div>
+          <div class="skill-desc">Variables CSS, selectores, box model, flexbox, grid, media queries y animaciones.</div>
+        </div>
+        <div class="skill-card">
+          <span class="skill-icon">🔗</span>
+          <div class="skill-name">Pseudoclases</div>
+          <div class="skill-desc">:hover, :focus, :active, :nth-child, :first-child, :last-child y selectores de estado.</div>
+        </div>
+        <div class="skill-card">
+          <span class="skill-icon">📐</span>
+          <div class="skill-name">Posicionamiento</div>
+          <div class="skill-desc">static, relative, absolute, fixed y sticky. Flujo de documento y z-index.</div>
+        </div>
+        <div class="skill-card">
+          <span class="skill-icon">📱</span>
+          <div class="skill-name">Responsive Design</div>
+          <div class="skill-desc">Media queries para adaptar la página a móvil, tablet y escritorio.</div>
+        </div>
+        <div class="skill-card">
+          <span class="skill-icon">⚡</span>
+          <div class="skill-name">Flexbox & Grid</div>
+          <div class="skill-desc">Layouts unidimensionales con flex y bidimensionales con grid para estructuras complejas.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="proyectos" style="background: var(--bg);">
+    <div class="container">
+      <div class="section-tag reveal">Portfolio</div>
+      <h2 class="section-title reveal">Proyectos realizados</h2>
+
+      <!-- PROJECT 1: Mi Primera Web -->
+      <div class="project-card reveal">
+        <div class="project-preview">
+          <div class="preview-mini">
+            <div class="preview-bar">
+              <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            </div>
+            <div class="preview-body">
+              <div class="preview-header">🌐 Mi primera web — Liam</div>
+              <div class="preview-nav">
+                <span class="pnav-item">Sobre mí</span>
+                <span class="pnav-item">Aficiones</span>
+                <span class="pnav-item">Horario</span>
+                <span class="pnav-item">Contacto</span>
+              </div>
+              <div class="preview-section">
+                <div class="preview-tag">Sobre mí</div>
+                <div class="preview-line accent"></div>
+                <div class="preview-line medium"></div>
+                <div class="preview-line short"></div>
+              </div>
+              <div class="preview-section">
+                <div class="preview-tag">Aficiones</div>
+                <div class="preview-line short"></div>
+                <div class="preview-line medium"></div>
+                <div class="preview-line short"></div>
+              </div>
+              <div class="preview-section">
+                <div class="preview-tag">Horario</div>
+                <table class="preview-table">
+                  <tr><th>Hora</th><th>Lun</th><th>Mar</th><th>Mié</th></tr>
+                  <tr><td>9:00</td><td>3D</td><td>Gym</td><td>Work</td></tr>
+                  <tr><td>10:00</td><td>Dep</td><td>Work</td><td>Carp</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-number">— Proyecto 01</div>
+          <h3 class="project-title">Mi Primera Página Web</h3>
+          <p class="project-desc">
+            Primera web completa con estructura HTML5 semántica. Incluye navegación con anclas, sección "Sobre mí", lista de aficiones, tabla de horario semanal, formulario de contacto y footer. Estilizada con CSS y layout responsive.
+          </p>
+          <div class="tag-row">
+            <span class="tag green">HTML5</span>
+            <span class="tag blue">CSS3</span>
+            <span class="tag pink">Semántica</span>
+            <span class="tag">Formularios</span>
+            <span class="tag">Tablas</span>
+            <span class="tag">Responsive</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2: Pseudoclases -->
+      <div class="project-card reveal" style="grid-template-columns: 1fr 1fr;">
+        <div class="project-info">
+          <div class="project-number">— Proyecto 02</div>
+          <h3 class="project-title">Pseudoclases CSS</h3>
+          <p class="project-desc">
+            Práctica dedicada a los selectores de pseudoclase en CSS. Uso de :hover, :focus, :active, :nth-child, :first-child, :last-child y selectores de estado para añadir interactividad sin JavaScript.
+          </p>
+          <div class="tag-row" style="margin-bottom: 1.5rem;">
+            <span class="tag green">:hover</span>
+            <span class="tag blue">:focus</span>
+            <span class="tag pink">:active</span>
+            <span class="tag">:nth-child</span>
+            <span class="tag">:first-child</span>
+          </div>
+          <p style="font-size: 0.75rem; color: var(--muted);">👇 Prueba los botones del preview →</p>
+        </div>
+        <div class="project-preview" style="flex-direction: column; gap: 1rem; padding: 2rem;">
+          <div class="code-showcase" style="width: 100%;">
+            <div class="code-header">
+              <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+              <span>pseudoclases.css</span>
+            </div>
+            <div class="code-body">
+              <div class="code-line"><span class="c-selector">button</span><span class="c-pseudo">:hover</span> <span class="c-brace">{</span></div>
+              <div class="code-line">&nbsp;&nbsp;<span class="c-prop">background</span>: <span class="c-val">var(--accent)</span>;</div>
+              <div class="code-line"><span class="c-brace">}</span></div>
+              <div class="code-line"><span class="c-selector">input</span><span class="c-pseudo">:focus</span> <span class="c-brace">{</span></div>
+              <div class="code-line">&nbsp;&nbsp;<span class="c-prop">outline</span>: <span class="c-val">2px solid blue</span>;</div>
+              <div class="code-line"><span class="c-brace">}</span></div>
+              <div class="code-line"><span class="c-selector">li</span><span class="c-pseudo">:nth-child(2n)</span> <span class="c-brace">{</span></div>
+              <div class="code-line">&nbsp;&nbsp;<span class="c-prop">color</span>: <span class="c-val">coral</span>;</div>
+              <div class="code-line"><span class="c-brace">}</span></div>
+            </div>
+          </div>
+          <div class="pseudo-demo">
+            <button class="demo-btn">:hover me</button>
+            <button class="demo-btn">:active click</button>
+            <button class="demo-btn">:focus tab</button>
+            <button class="demo-btn">nth-child(2)</button>
+            <button class="demo-btn">:first-child</button>
+            <button class="demo-btn">:last-child</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 3: Posicionamiento -->
+      <div class="project-card reveal">
+        <div class="project-preview">
+          <div style="width: 90%; display: grid; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 0.65rem;">
+              <span style="background: rgba(127,255,178,0.15); color: var(--accent); padding: 2px 8px; border-radius: 3px; font-size: 0.55rem;">fixed</span>
+              <span style="color: var(--muted);">Siempre visible — anclado a la ventana</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 0.65rem;">
+              <span style="background: rgba(124,185,255,0.15); color: var(--accent2); padding: 2px 8px; border-radius: 3px; font-size: 0.55rem;">sticky</span>
+              <span style="color: var(--muted);">Se pega al hacer scroll al límite top</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 0.65rem;">
+              <span style="background: rgba(255,124,188,0.15); color: var(--accent3); padding: 2px 8px; border-radius: 3px; font-size: 0.55rem;">absolute</span>
+              <span style="color: var(--muted);">Fuera del flujo — coordenadas exactas</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 0.65rem;">
+              <span style="background: rgba(255,210,124,0.15); color: #ffd27c; padding: 2px 8px; border-radius: 3px; font-size: 0.55rem;">relative</span>
+              <span style="color: var(--muted);">Desplazado pero mantiene su espacio</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 0.65rem;">
+              <span style="background: rgba(160,160,180,0.1); color: var(--muted); padding: 2px 8px; border-radius: 3px; font-size: 0.55rem;">static</span>
+              <span style="color: var(--muted);">Flujo normal del documento</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-number">— Proyecto 03</div>
+          <h3 class="project-title">Práctica de Posicionamiento</h3>
+          <p class="project-desc">
+            Análisis y práctica de los cinco modos de posicionamiento CSS. Comparativa entre static, relative, absolute, fixed y sticky. También se exploró display inline, inline-block, flex y grid.
+          </p>
+          <div class="tag-row">
+            <span class="tag green">position: fixed</span>
+            <span class="tag blue">sticky</span>
+            <span class="tag pink">absolute</span>
+            <span class="tag">Flexbox</span>
+            <span class="tag">CSS Grid</span>
+            <span class="tag">Display</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPTS -->
+  <section class="learnings-section" id="conceptos">
+    <div class="container">
+      <div class="section-tag reveal">Aprendizajes</div>
+      <h2 class="section-title reveal">Conceptos clave</h2>
+      <div class="concepts-grid">
+
+        <div class="concept-card reveal">
+          <div class="concept-num">01</div>
+          <h3 class="concept-title">Movimiento al hacer scroll</h3>
+          <p class="concept-body">
+            <strong>fixed</strong> permanece siempre visible, anclada en su posición sin importar el scroll. <strong>sticky</strong> se comporta como relativa hasta alcanzar el top definido, donde se "pega". <strong>static, relative y absolute</strong> se mueven con el scroll.
+          </p>
+        </div>
+
+        <div class="concept-card reveal">
+          <div class="concept-num">02</div>
+          <h3 class="concept-title">Relative vs Absolute</h3>
+          <p class="concept-body">
+            <strong>Relative</strong> mantiene su espacio en el flujo aunque se desplace visualmente. <strong>Absolute</strong> se extrae del flujo completamente y se posiciona por coordenadas respecto a su contenedor posicionado más cercano.
+          </p>
+        </div>
+
+        <div class="concept-card reveal">
+          <div class="concept-num">03</div>
+          <h3 class="concept-title">Inline vs Inline-block</h3>
+          <p class="concept-body">
+            <strong>Inline</strong> ignora width y height, su tamaño se adapta al contenido. <strong>Inline-block</strong> mantiene alineación horizontal pero respeta dimensiones controladas — ideal cuando quieres elementos en línea con tamaño definido.
+          </p>
+        </div>
+
+        <div class="concept-card reveal">
+          <div class="concept-num">04</div>
+          <h3 class="concept-title">Flex vs Grid</h3>
+          <p class="concept-body">
+            <strong>Flexbox</strong> es ideal para distribución unidimensional (fila o columna): menús, listas de botones. <strong>Grid</strong> controla filas y columnas simultáneamente — perfecto para galerías, dashboards y layouts complejos.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="sobre-mi">
+    <div class="container">
+      <div class="section-tag reveal">Sobre mí</div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <h2 class="section-title" style="margin-bottom: 1.5rem;">Hola, soy<br><span style="color: var(--accent)">Liam</span></h2>
+          <p>Estoy aprendiendo <strong>desarrollo web</strong> con HTML5 y CSS3 usando VS Code. Me apasiona crear cosas con las manos, ya sea en madera, en 3D digital o en código.</p>
+          <p>Cuando no estoy delante del ordenador, me puedes encontrar practicando <strong>deportes extremos</strong>, estudiando <strong>biología marina</strong>, o en el taller de <strong>carpintería</strong>.</p>
+          <p>Este portfolio es el comienzo de mi camino en el desarrollo web. Cada proyecto aquí representa algo nuevo que aprendí y apliqué desde cero.</p>
+
+          <div class="timeline" style="margin-top: 2rem;">
+            <div class="timeline-item">
+              <div class="tl-date">Inicio — 2025</div>
+              <div class="tl-title">Primera página HTML</div>
+              <div class="tl-desc">Estructura semántica, tablas, formularios y CSS básico.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="tl-date">2025 — 2026</div>
+              <div class="tl-title">Pseudoclases y selectores</div>
+              <div class="tl-desc">Interactividad CSS sin JavaScript.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="tl-date">2026</div>
+              <div class="tl-title">Posicionamiento y layouts</div>
+              <div class="tl-desc">Flex, Grid, position fixed/sticky/absolute.</div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <p style="font-size: 0.72rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem;">Mis aficiones</p>
+          <ul class="hobbies-list">
+            <li><span>🌊</span><span>Biología Marina</span></li>
+            <li><span>🖨️</span><span>Diseño 3D</span></li>
+            <li><span>🎬</span><span>Ver películas</span></li>
+            <li><span>🚵</span><span>Deportes extremos</span></li>
+            <li><span>🪚</span><span>Carpintería</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <div class="contact-box reveal">
+        <div class="section-tag" style="justify-content: center;">Contacto</div>
+        <h2 class="section-title" style="margin-bottom: 0.5rem;">¿Hablamos?</h2>
+        <p style="color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Puedes escribirme directamente a mi correo</p>
+        <a href="mailto:lrosalesquintana@fundacionloyola.net" class="contact-email">
+          lrosalesquintana@fundacionloyola.net
+        </a>
+        <div style="margin-top: 2rem;">
+          <a href="mailto:lrosalesquintana@fundacionloyola.net" class="btn btn-primary">Enviar email →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Hecho con ❤️ y mucho CSS por <span>Liam Rosales</span> · 2026</p>
+    <p style="margin-top: 0.5rem; font-size: 0.65rem;">Portfolio de aprendizaje — HTML5 · CSS3 · Posicionamiento · Flexbox · Grid</p>
+  </footer>
+
+  <script>
+    // Intersection Observer para animaciones reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth scroll para nav
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
